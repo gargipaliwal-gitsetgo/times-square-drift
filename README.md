@@ -3,7 +3,14 @@
 A single-file browser driving game set on a neon-lit Times Square style avenue at night. Drive, drift, dodge traffic and collect gold coins. Pure HTML, CSS and JavaScript on one canvas, with no build step and no dependencies.
 
 ## Play
-Open `index.html` in any modern browser, or enable GitHub Pages (Settings, Pages, deploy from the `main` branch) and play online.
+Open `index.html` in any modern browser, or play it online with GitHub Pages.
+
+## Features
+- Title screen with controls guide, best score and a sound toggle
+- Aerial descent into street level, endless six-lane avenue
+- Drifting with tyre smoke and skid marks
+- Gold coins, traffic, a 3-crash limit, game-over screen with high score
+- Living city: steam vents, flickering windows, a crowd, ambient street sound and horns
 
 ## Controls
 | Action | Keyboard | Touch |
@@ -12,11 +19,7 @@ Open `index.html` in any modern browser, or enable GitHub Pages (Settings, Pages
 | Brake | Down / S / Space | BRAKE |
 | Steer | Left, Right / A, D | arrows |
 | Drift | Hold brake while steering above ~50 km/h | hold BRAKE and steer |
-
-## Rules
-- The game ends after 3 crashes.
-- Gold `$` coins add 100 points. Distance and drifting add score too.
-- The high score is saved in your browser (localStorage).
+| Start / restart | Enter | PLAY / Restart |
 
 ## How it works
-Everything is drawn on one 2D canvas with a perspective projection. The road scrolls toward the camera as you speed up. There is no backend.
+Everything is drawn on one 2D canvas with a perspective projection, and the road scrolls toward the camera as you speed up. There is no backend. The best score and sound setting are stored in the browser (localStorage).
