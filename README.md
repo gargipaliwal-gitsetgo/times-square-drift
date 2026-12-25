@@ -3,7 +3,7 @@
 A neon night-racing game in a single HTML file. Drift to light up the billboards and earn nitro.
 
 ## How to run
-Open `Times_Square_Drift.html` in a modern web browser. There is nothing to install.
+Open `index.html` in a modern web browser. There is nothing to install.
 
 ## Controls
 | Action | Keyboard | Phone |
