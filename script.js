@@ -1,91 +1,3 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Times Square Drift</title>
-<meta name="claude:search" content="An animated night scene that descends from a bird's-eye view of a city avenue down to street level in a Times Square style district. Neon billboards scroll text, taxis and cars drive in lanes, and crowds walk the sidewalks between lit towers. It is a playable driving game: steer a car down the avenue with arrow keys or touch buttons, dodge traffic and collect cash. Soft reflections on the road, glow and film grain. Hold brake while steering to drift, with tyre smoke and skid marks. It opens on a title screen with controls, best score and a sound toggle, and the city has steam vents, flickering windows, a blinking aircraft, a growing crowd, ambient street sound, an original phonk-style music loop, working traffic lights, varied vehicles and animated billboards, with a day, dusk and night option, plus unlockable cars, three difficulty levels, missions, personal records and achievements. The race itself runs on a closed street circuit with kerbs, barriers and start and finish gantries, with no other traffic. Move the pointer to look around; replay the descent with the button.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#f4efe6;--bg:#07060d;--pill:rgba(255,255,255,.12);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-html,body{height:100%;margin:0;background:var(--bg);overflow:hidden}
-canvas{display:block;width:100%;height:100%}
-#hud{position:fixed;left:16px;top:12px;color:var(--ink);font:34px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em;text-shadow:0 2px 14px #000}
-#hud small{display:block;font:14px/1.3 system-ui,sans-serif;letter-spacing:0;opacity:.85;margin-top:6px}
-button{position:fixed;right:16px;top:12px;background:var(--pill);color:var(--ink);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 18px;font:15px system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
-button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-#end{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,4,10,.72);color:var(--ink);font-family:system-ui,sans-serif;z-index:5}#end.on{display:flex}#end .card{text-align:center;padding:28px 36px;border:1px solid rgba(255,255,255,.2);border-radius:18px;background:rgba(20,18,28,.85)}#end h2{font:56px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.05em;margin:0 0 14px}#end p{margin:6px 0;font-size:18px}#end b{font:30px "Bebas Neue",Impact,sans-serif;margin-left:6px}#again,#menubtn{position:static;margin:16px 6px 0;font-size:17px;padding:12px 28px}
-#menu{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 45%,rgba(5,4,10,.25),rgba(5,4,10,.88));color:var(--ink);font-family:system-ui,sans-serif;text-align:center;overflow:auto}
-#menu.off{display:none}.mc{max-width:520px;width:100%;margin:auto}
-.mc h1{font:clamp(54px,12vw,104px)/.92 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em;margin:0;text-shadow:0 0 18px rgba(255,120,60,.55),0 3px 0 #000}.mc h1 span{color:#ff8a3d}
-.kick{letter-spacing:.4em;font-size:12px;opacity:.75;margin-bottom:8px}
-.best{font-size:18px;margin:14px 0}.best b{font:34px "Bebas Neue",Impact,sans-serif;color:#ffd21f;margin-left:8px}
-#play{position:static;font:44px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.08em;padding:12px 64px;border-radius:12px;border:2px solid #b6ffb0;background:linear-gradient(#4fd838,#1e8f17);color:#fff;text-shadow:0 2px 0 #0a4a07;box-shadow:0 6px 0 #0f5a0b,0 10px 24px rgba(0,0,0,.5);transform:skew(-6deg);margin:6px 0 20px}
-#play:active{transform:skew(-6deg) translateY(3px)}
-.cg{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;font-size:14px;margin-bottom:14px}
-.cg div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 12px}
-.cg b{display:block;font:20px "Bebas Neue",Impact,sans-serif;letter-spacing:.06em;color:#ff8a3d}
-.tip{font-size:13px;opacity:.8;margin:0 0 14px}#msnd{position:static;font-size:14px;padding:8px 18px}.tod{display:flex;gap:8px;justify-content:center;margin:0 0 12px}.tod button{position:static;padding:8px 18px;font-size:14px}.tod button.on{background:rgba(255,138,61,.35);border-color:#ff8a3d}
-.dif{display:flex;gap:8px;justify-content:center;margin:0 0 12px}.dif button{position:static;padding:8px 18px;font-size:14px}.dif button.on{background:rgba(255,138,61,.35);border-color:#ff8a3d}
-#prog{position:static;font-size:14px;padding:8px 18px;margin-right:6px}button[disabled]{opacity:.45}#mmus{position:static;font-size:14px;padding:8px 18px;margin-left:6px}
-#lb{position:fixed;right:16px;top:60px;background:rgba(10,10,16,.62);color:var(--ink);border-radius:10px;padding:6px 12px;font:13px/1.6 system-ui,sans-serif;pointer-events:none;min-width:150px;z-index:3}#lb .me{color:#ffd21f;font-weight:700}
-.sr{display:flex;justify-content:space-between;gap:24px;padding:5px 12px;margin:4px 0;border-radius:8px;background:rgba(255,255,255,.08);font-size:15px;text-align:left}.sr.me{background:#ffd21f;color:#1a1206;font-weight:700}
-#cd{position:fixed;left:0;right:0;top:30%;text-align:center;font:150px/1 'Bebas Neue',Impact,sans-serif;color:#fff;text-shadow:0 0 24px #ff5a2a,0 6px 0 #000;pointer-events:none;z-index:4}
-#ms{position:fixed;left:16px;top:84px;color:var(--ink);font:13px/1.5 system-ui,sans-serif;text-shadow:0 1px 6px #000;pointer-events:none}
-#toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-90px);background:rgba(20,18,28,.92);color:var(--ink);border:1px solid #ffd21f;border-radius:12px;padding:10px 18px;font:15px system-ui,sans-serif;z-index:8;transition:transform .3s;pointer-events:none;text-align:center;max-width:90vw}#toast.on{transform:translate(-50%,0)}
-#pn{position:fixed;inset:0;z-index:7;display:none;align-items:center;justify-content:center;background:rgba(5,4,10,.88);color:var(--ink);font-family:system-ui,sans-serif;padding:16px;box-sizing:border-box}#pn.on{display:flex}
-.pc{width:100%;max-width:520px;max-height:100%;overflow:auto;text-align:center}.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}.tabs button{position:static;padding:8px 14px;font-size:14px}.tabs button.on{background:rgba(255,138,61,.35);border-color:#ff8a3d}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;margin:6px 0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;font-size:14px;text-align:left}.row button{position:static;padding:6px 14px;font-size:13px}.row small{opacity:.7}.lock{opacity:.65}.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}#pclose{position:static;margin-top:8px}
-#pn{background:#15171b;overflow:hidden}
-#pn::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,240,200,.28),transparent 60%),repeating-linear-gradient(180deg,#2b2e35 0 46px,#22252b 46px 50px);pointer-events:none}
-#pn::after{content:'';position:absolute;left:0;right:0;bottom:0;height:24%;background:repeating-linear-gradient(45deg,#ffd21f 0 14px,#111 14px 28px) top/100% 10px no-repeat,linear-gradient(180deg,#3a3c43,#17181c);pointer-events:none}
-.door{position:absolute;inset:0;z-index:5;background:repeating-linear-gradient(180deg,#7b808a 0 34px,#51545c 34px 38px);box-shadow:inset 0 -14px 20px rgba(0,0,0,.5);pointer-events:none;transform:translateY(-105%)}
-#pn.on .door{animation:dr 1s cubic-bezier(.6,0,.3,1) both}@keyframes dr{0%,35%{transform:none}100%{transform:translateY(-105%)}}
-.lamp{position:absolute;top:0;width:130px;height:12px;background:#fff6d8;border-radius:0 0 8px 8px;box-shadow:0 0 28px 8px rgba(255,240,190,.6);pointer-events:none;z-index:1}
-.lamp::after{content:'';position:absolute;top:12px;left:-30px;right:-30px;height:300px;background:linear-gradient(rgba(255,240,200,.2),transparent);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
-.deco{position:absolute;bottom:3%;font-size:40px;line-height:1.1;z-index:1;pointer-events:none;filter:drop-shadow(0 4px 6px #000)}.deco.l{left:3%}.deco.r{right:3%}
-@media(max-width:640px){.deco{display:none}}
-.pc{position:relative;z-index:2}
-.gsign{font:56px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.2em;color:#fff;text-shadow:0 0 6px #ff5a2a,0 0 18px #ff5a2a,0 0 40px #ff2a6a;animation:fl 4s infinite;margin-bottom:4px}
-@keyframes fl{0%,92%,94%,97%,100%{opacity:1}93%{opacity:.45}96%{opacity:.6}}
-#pv{display:block;margin:0 auto 6px;width:300px;max-width:80%;animation:bob 3.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
-.row,.tabs button,.row button{transition:transform .15s,background .15s,color .15s,box-shadow .15s,border-color .15s}
-.row{background:rgba(10,12,16,.78);border-color:rgba(255,255,255,.25)}
-.row:hover{transform:translateY(-4px) scale(1.04);background:linear-gradient(90deg,#ffd21f,#ff9a1f);color:#1a1206;border-color:#fff3b0;box-shadow:0 10px 22px rgba(0,0,0,.6),0 0 18px rgba(255,190,40,.55)}
-.row.lock:hover{opacity:1;background:linear-gradient(90deg,#5ee0ff,#2a8fff);color:#04121c;border-color:#d8f6ff;box-shadow:0 10px 22px rgba(0,0,0,.6),0 0 18px rgba(60,170,255,.6)}
-.row.sel{border-color:#4fd838;box-shadow:0 0 14px rgba(79,216,56,.5)}
-.row:hover small{opacity:.85}.row:hover button{background:#1a1206;color:#ffd21f;border-color:#1a1206}.row.lock:hover button{background:#04121c;color:#8fe3ff;border-color:#04121c}
-.tabs button:hover{transform:translateY(-3px) scale(1.07);background:#ffd21f;color:#1a1206;border-color:#ffd21f}.tabs button.on{background:#27c4ff;color:#04121c;border-color:#bff0ff}
-.ct{top:auto;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:78px;height:78px;border-radius:50%;padding:0;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none}#bl{left:14px;right:auto}#br{left:104px;right:auto}#bg{right:14px}#bn{right:14px;left:auto;bottom:calc(108px + env(safe-area-inset-bottom,0px));width:64px;height:64px;border-color:#35d0ff}#bb{right:104px}
-body:has(#menu:not(.off))>:is(#hud,button,#lb,#ms){visibility:hidden}
-@media(max-width:640px){#hud{display:none}#ms{top:134px;max-width:60vw;font-size:12px}#toast{top:auto;bottom:265px;width:max-content;max-width:80vw;opacity:0;transform:translate(-50%,10px)}#toast.on{opacity:1;transform:translate(-50%,0)}}
-@media(max-height:760px){.mc h1{font-size:clamp(44px,9vh,68px)}.mc .tip{display:none}#play{margin-block:8px}.mc .tod{margin-bottom:8px}}
-#ms{display:none!important}
-</style><style>
-#menu{background:linear-gradient(transparent 55%,rgba(255,30,160,.22)),radial-gradient(ellipse at 50% 40%,rgba(10,4,30,.35),rgba(3,2,12,.93))}
-.mc h1{font-style:italic;transform:skew(-6deg);text-shadow:0 0 8px #00e5ff,0 0 28px #00e5ff,4px 4px 0 #ff1f8f}.mc h1 span{color:#fff;text-shadow:0 0 8px #ff1f8f,0 0 28px #ff1f8f,4px 4px 0 #00a5c4}
-.kick{color:#00e5ff;opacity:1}
-#play{border-color:#7ff3ff;background:linear-gradient(#ff3da5,#a3005c);text-shadow:0 2px 0 #4a002a;box-shadow:0 6px 0 #5c0034,0 0 28px rgba(255,30,160,.7)}
-.cg>div,.best{background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.35);border-radius:8px;padding:8px}
-#pn::before{background:radial-gradient(ellipse at 50% 15%,rgba(0,229,255,.3),transparent 55%),radial-gradient(ellipse at 50% 100%,rgba(255,30,160,.3),transparent 60%),#0a0816}
-#pn::after{height:10px;background:linear-gradient(90deg,#00e5ff,#ff1f8f)}
-.gsign{font-style:italic;text-shadow:0 0 6px #00e5ff,0 0 18px #00e5ff,3px 3px 0 #ff1f8f}
-#pv{width:100%;max-width:460px;height:auto;filter:drop-shadow(0 0 14px rgba(0,229,255,.6))}
-.row.sel{border-color:#00e5ff;box-shadow:0 0 14px rgba(0,229,255,.55)}
-.st{display:flex;align-items:center;gap:6px;margin-top:3px}.st em{font:11px system-ui,sans-serif;width:52px;opacity:.7}.st u{display:block;width:110px;height:6px;background:#26233a;text-decoration:none}.st s{display:block;height:100%;background:linear-gradient(90deg,#00e5ff,#ff1f8f);text-decoration:none}
-</style><style>.cr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.cr em{width:46px;font-style:normal;opacity:.7}.chip{width:28px;height:28px;border-radius:50%;border:2px solid #555;cursor:pointer}.chip.on{border-color:#fff;box-shadow:0 0 8px #fff}.up{padding:7px 10px;border-radius:8px;border:1px solid #00e5ff;background:#14122a;color:#fff;cursor:pointer}.up:disabled{opacity:.5}</style><style>.dc{border:1px solid #444;border-radius:8px;padding:6px 8px;font-size:12px;text-align:center}.dc.now{border-color:#ffd21f;box-shadow:0 0 10px #ffd21f}</style></head><body>
-<canvas id="c"></canvas>
-<div id="hud"><span id="t1">Times Square</span><small id="t2"></small></div>
-<button id="rp">Restart</button><button id="smus" style="right:228px">♫</button><button id="tod" style="right:176px"></button><button id="ssnd" style="right:124px">🔊</button>
-<div id="end"><div class="card"><h2 id='eh'>GAME OVER</h2><div id='st'></div><p>Final score <b id="fs">0</b></p><p>High score <b id="hs">0</b></p><p id="nb"></p><p id="nr"></p><p>Cash collected <b id="fc">0</b></p><button id="again">Restart</button><button id="menubtn">Main menu</button></div></div>
-<div id='ms'></div><div id='cd'></div><div id='lb'></div><div id='toast'></div><div id='pn'><div class='door'></div><div class='lamp' style='left:16%'></div><div class='lamp' style='left:70%'></div><div class='deco l'>🔧<br>🛢️</div><div class='deco r'>🛞🛞<br>⛽</div><div class='pc'><div class='gsign'>GARAGE</div><canvas id='pv' width='300' height='130'></canvas><div class='tabs'><button data-t='day'>Daily</button><button data-t='car'>Garage</button><button data-t='mis'>Missions</button><button data-t='rec'>Records</button><button data-t='ach'>Achievements</button></div><div id='pbody'></div><button id='pclose'>Close</button></div></div>
-<div id="menu"><div class="mc"><div class="kick">NIGHT DRIVE</div><h1>TIMES SQUARE<br><span>DRIFT</span></h1>
-<div class="best">Best score<b id="mbest">0</b> &nbsp; Bank<b id="mbank">0</b></div>
-<button id="play">PLAY</button>
-<div class="cg"><div><b>Gas</b>Up arrow, W or GAS</div><div><b>Brake</b>Down arrow, S or Space</div><div><b>Steer</b>Left and Right arrows, A and D</div><div><b>Drift</b>Hold brake while steering above 50 km/h</div></div>
-<p class="tip">Collect the gold $ coins. Race three rivals over 3000 m to the finish. Crashes slow you down, so stay clean. On a phone, use the on-screen buttons.</p>
-<div class='tod'><button id='trk'></button></div><div class="tod"><button data-m="1">Day</button><button data-m="0.5">Dusk</button><button data-m="0">Night</button></div><div class='dif'><button data-d='easy'>Easy</button><button data-d='normal'>Normal</button><button data-d='hard'>Hard</button></div><button id='prog'>Garage and progress</button><button id="msnd">Sound: ON</button><button id='mmus'>Music: ON</button></div></div>
-<button class="ct" id="bl" data-k="l">◀</button><button class="ct" id="br" data-k="r">▶</button><button class="ct" id="bb" data-k="b">BRAKE</button><button class="ct" id="bg" data-k="g">GAS</button><button class="ct" id="bn" data-k="n">NOS</button>
-<script>
 const cv=document.getElementById('c'),ctx=cv.getContext('2d'),t2=document.getElementById('t2');
 let W,H,dpr,F,hy,cx,camH,mx=.5,smx=.5,t0=performance.now(),last=t0;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -163,21 +75,31 @@ const DIFF={easy:{lives:5,mult:1,tv:.8,rv:.86},normal:{lives:5,mult:1.5,tv:1,rv:
 const CARS=[{id:'sedan',n:'Street Sedan',ty:0,col:'#2b4a7a',cost:0,max:52,dr:1.8},{id:'suv',n:'City SUV',ty:1,col:'#2f6f4f',cost:20,max:55,dr:1.4},{id:'taxi',n:'Yellow Cab',ty:0,col:'#f2b705',cost:40,max:58,dr:1.6,taxi:true},{id:'racer',n:'Night Racer',ty:4,col:'#c1121f',cost:70,max:64,dr:1.5,br:1.5},{id:'gt',n:'Midnight GT',ty:4,col:'#6a3df0',cost:120,max:72,dr:1.3,br:2.2},{id:'bike',n:'Street Bike',ty:5,col:'#ff1f8f',cost:90,max:70,dr:2,br:1.6},{id:'monster',n:'Monster Truck',ty:6,col:'#1fb84a',cost:100,max:56,dr:1.3}];
 const MP=[['cash',8,'Collect {n} coins',25],['drift',10,'Drift for {n} seconds in one run',30],['kmh',120,'Reach {n} km/h',20],['dist',1500,'Drive {n} m in one run',30],['cm',700,'Drive {n} m without crashing',35]];
 const AC=[['first','First Ride','Finish a run',()=>PR.games>=1],['coin50','Coin Collector','Collect 50 coins in total',()=>PR.coins>=50],['drift15','Drift King','Drift for 15 seconds in one run',()=>R.drift>=15],['fast150','Speed Demon','Reach 150 km/h',()=>R.kmh>=150],['clean1k','Clean Driver','Drive 1000 m without a crash',()=>R.cm>=1000],['mis10','Mission Master','Complete 10 missions',()=>PR.mdone>=10],['hard2k','Hard Mode Hero','Score 2000 on Hard',()=>PR.rec.score.hard>=2000],['win','Race Winner','Finish a race in 1st place',()=>(PR.wins||0)>=1],['garage','Car Collector','Unlock every car',()=>CARS.every(c=>PR.cars.includes(c.id))]];
-const DPR={bank:0,coins:0,games:0,mdone:0,sel:'sedan',cars:['sedan'],diff:'normal',ach:{},rec:{score:{easy:0,normal:0,hard:0},dist:0,cash:0,drift:0,kmh:0}};
+const DPR={bank:0,coins:0,games:0,mdone:0,xp:0,sel:'sedan',cars:['sedan'],diff:'normal',ach:{},rec:{score:{easy:0,normal:0,hard:0},dist:0,cash:0,drift:0,kmh:0}};
 let PR=JSON.parse(JSON.stringify(DPR)),D=DIFF.normal,pt=0,tt,msS='';
-try{const j=JSON.parse(localStorage.getItem('tsProg'));if(j){PR=Object.assign(PR,j);PR.rec=Object.assign({},DPR.rec,j.rec||{});PR.rec.score=Object.assign({},DPR.rec.score,(j.rec||{}).score||{});if(!DIFF[PR.diff])PR.diff='normal'}}catch(e){}
+let activeUserId='',activeUser=null,ghostMem={A:null,T:null},runXpPrev=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function lvInfo(xp){let lv=1,rem=Math.max(0,xp|0),need=100;while(rem>=need){rem-=need;lv++;need=100+(lv-1)*50}return{lv,cur:rem,need,pct:Math.min(100,Math.round(rem/need*100))}}
+function addXp(n,quiet){if(!(n>0))return 0;const before=lvInfo(PR.xp||0).lv;PR.xp=(PR.xp||0)+Math.round(n);const after=lvInfo(PR.xp).lv;if(after>before){let bonus=0;for(let l=before+1;l<=after;l++)bonus+=20+l*5;PR.bank+=bonus;if(!quiet)toast('Level up! Lv '+after+'  +'+bonus+' coins')}return Math.round(n)}
+function normPR(j){const p=JSON.parse(JSON.stringify(DPR));if(j&&typeof j==='object'){Object.assign(p,j);p.rec=Object.assign({},DPR.rec,j.rec||{});p.rec.score=Object.assign({},DPR.rec.score,(j.rec||{}).score||{});p.ach=j.ach&&typeof j.ach==='object'?j.ach:{};p.cars=Array.isArray(j.cars)&&j.cars.length?j.cars:['sedan'];p.cust=j.cust&&typeof j.cust==='object'?j.cust:{};p.xp=Math.max(0,+j.xp||0);p.bank=Math.max(0,+j.bank||0);p.coins=Math.max(0,+j.coins||0);p.games=Math.max(0,+j.games||0);p.mdone=Math.max(0,+j.mdone||0);p.wins=Math.max(0,+j.wins||0);if(!DIFF[p.diff])p.diff='normal';if(typeof p.sel!=='string')p.sel='sedan'}return p}
+function loadAccounts(){try{const a=JSON.parse(localStorage.getItem('tsAccounts'));return a&&typeof a==='object'?a:{}}catch(e){return{}}}
+function saveAccounts(a){try{localStorage.setItem('tsAccounts',JSON.stringify(a));return true}catch(e){return false}}
+function readGhost(tr){if(activeUserId)return ghostMem[tr]||null;try{return JSON.parse(localStorage.getItem('tsGhost'+tr))}catch(e){return null}}
+function writeGhost(tr,val){if(activeUserId){ghostMem[tr]=val;save();return}try{localStorage.setItem('tsGhost'+tr,JSON.stringify(val))}catch(e){}}
+function snapshotSave(){return{prog:JSON.parse(JSON.stringify(PR)),track:TK,tod:todT,muted:!!muted,musicOn:!!musicOn,ghosts:{A:readGhost('A'),T:readGhost('T')}}}
+try{const j=JSON.parse(localStorage.getItem('tsProg'));if(j)PR=normPR(j)}catch(e){}
 const R={cash:0,drift:0,kmh:0,dist:0,clean:0,cm:0},M=[];
 const INFO={sedan:'Balanced all-rounder',suv:'Heavy and stable: crashes slow it less',taxi:'Quick off the line',racer:'High speed',gt:'Premium performance',bike:'Extremely agile',monster:'Ploughs through mud'};
 const cust=id=>{PR.cust=PR.cust||{};return PR.cust[id]||(PR.cust[id]={en:0,br:0,dr:0})};
 const tune=c=>{const u=cust(c.id);return{...c,col:u.col||c.col,max:c.max*(1+.03*u.en),ac:(c.id==='taxi'?1.35:1)*(1+.1*u.en),br:(c.br||1)*(1+.15*u.br),dr:c.dr*(1+.12*u.dr)*(c.id==='bike'?1.25:1)}};
 const CAR=()=>tune(CARS.find(x=>x.id===PR.sel)||CARS[0]);
 const mv=m=>({cash:cash,drift:R.drift,kmh:R.kmh,dist:R.dist,cm:R.cm})[m.k];
-function save(){try{localStorage.setItem('tsProg',JSON.stringify(PR))}catch(e){}}
+function save(){try{if(activeUserId){const all=loadAccounts();if(all[activeUserId]){all[activeUserId].save=snapshotSave();all[activeUserId].lastLogin=Date.now();activeUser=all[activeUserId];saveAccounts(all);return}}localStorage.setItem('tsProg',JSON.stringify(PR))}catch(e){}}
 function toast(s){if(phase===3)return;const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3200)}
-function chk(){for(const a of AC)if(!PR.ach[a[0]]&&a[3]()){PR.ach[a[0]]=1;toast('Achievement unlocked: '+a[1]);save()}}
+function chk(){for(const a of AC)if(!PR.ach[a[0]]&&a[3]()){PR.ach[a[0]]=1;addXp(80,true);toast('Achievement unlocked: '+a[1]+'  +80 XP');save()}}
 function applyCar(){const c=CAR();pc.ty=c.ty;pc.col=c.col;pc.taxi=!!c.taxi}
 function newMissions(){const f={easy:.7,normal:1,hard:1.4}[PR.diff],pool=MP.slice().sort(()=>Math.random()-.5).slice(0,3);M.length=0;for(const p of pool){const ff=p[0]==='kmh'?1+(f-1)*.3:f,st=p[0]==='cash'||p[0]==='drift'?1:10,n=Math.round(p[1]*ff/st)*st;M.push({k:p[0],n,txt:p[2].replace('{n}',n),r:p[3],d:0})}}
-function prog(dt){for(const m of M)if(!m.d&&mv(m)>=m.n){m.d=1;PR.bank+=m.r;PR.mdone++;score+=m.r*10;toast('Mission complete: '+m.txt+'  +'+m.r+' coins');save()}if((pt+=dt)>.4){pt=0;chk()}}
+function prog(dt){for(const m of M)if(!m.d&&mv(m)>=m.n){m.d=1;PR.bank+=m.r;PR.mdone++;addXp(50,true);score+=m.r*10;toast('Mission complete: '+m.txt+'  +'+m.r+' coins · +50 XP');save()}if((pt+=dt)>.4){pt=0;chk()}}
 function msUI(){const s=started&&!over&&phase>=3?M.map(m=>(m.d?'\u2713 ':'\u25cb ')+m.txt+(m.d?'':'  '+Math.min(m.n,Math.floor(mv(m)))+'/'+m.n)).join('<br>'):'';if(s!==msS){msS=s;$('ms').innerHTML=s}}
 function pvOld(c){const k=$('pv');if(!k||!k.getContext)return;const g=k.getContext('2d'),T=TY[c.ty],s=58,x=150,gy=112;g.clearRect(0,0,300,130);
   g.fillStyle='rgba(255,230,160,.25)';g.beginPath();g.ellipse(x,gy+4,125,16,0,0,6.3);g.fill();body(g,x,gy,T.c>1.8?46:s,c,T);
@@ -185,26 +107,27 @@ function pvOld(c){const k=$('pv');if(!k||!k.getContext)return;const g=k.getConte
 function openPn(t){$('pn').classList.add('on');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));let h='';
   if(t==='car')h=`<p class='tip'>Bank: <b>${PR.bank}</b> coins. Earn coins in runs and from missions.</p>`+CARS.map(c=>{const ow=PR.cars.includes(c.id);return `<div class='row ${ow?'':'lock'} ${PR.sel===c.id?'sel':''}' data-id='${c.id}'><span><i class='sw' style='background:${c.col}'></i>${c.n}<br><small>Top speed ${Math.round(c.max*3.6)} km/h</small>${[['SPEED',c.max/72],['BRAKES',(c.br||1)/2.2],['DRIFT',c.dr/1.8]].map(q=>`<span class='st'><em>${q[0]}</em><u><s style='width:${q[1]*100|0}%'></s></u></span>`).join('')}</span>${ow?(PR.sel===c.id?'<b>Selected</b>':`<button data-a='sel' data-id='${c.id}'>Select</button>`):`<button data-a='buy' data-id='${c.id}' ${PR.bank<c.cost?'disabled':''}>Unlock ${c.cost}</button>`}</div>`}).join('');
   else if(t==='mis')h=`<p class='tip'>Finish these in one run (${PR.diff}). Each pays coins.</p>`+M.map(m=>`<div class='row'><span>${m.txt}<br><small>Reward ${m.r} coins</small></span></div>`).join('');
-  else if(t==='rec'){const r=PR.rec;h=[['Best score, Easy',r.score.easy|0],['Best score, Normal',r.score.normal|0],['Best score, Hard',r.score.hard|0],['Longest run',Math.round(r.dist)+' m'],['Most coins in a run',r.cash],['Longest drift',r.drift.toFixed(1)+' s'],['Top speed',Math.round(r.kmh)+' km/h'],['Runs played',PR.games],['Missions done',PR.mdone]].map(a=>`<div class='row'><span>${a[0]}</span><b>${a[1]}</b></div>`).join('')}
+  else if(t==='rec'){const r=PR.rec,lv=lvInfo(PR.xp||0);h=[['Profile',activeUser?esc(activeUser.displayName):'Guest (unsynced)'],['Player level','Lv '+lv.lv+' ('+lv.cur+'/'+lv.need+' XP)'],['Total XP',PR.xp||0],['Best score, Easy',r.score.easy|0],['Best score, Normal',r.score.normal|0],['Best score, Hard',r.score.hard|0],['Longest run',Math.round(r.dist)+' m'],['Most coins in a run',r.cash],['Longest drift',r.drift.toFixed(1)+' s'],['Top speed',Math.round(r.kmh)+' km/h'],['Runs played',PR.games],['Wins',PR.wins||0],['Missions done',PR.mdone]].map(a=>`<div class='row'><span>${a[0]}</span><b>${a[1]}</b></div>`).join('')}
   else h=AC.map(a=>{const u=PR.ach[a[0]];return `<div class='row ${u?'':'lock'}'><span>${u?'\u2605 ':''}${a[1]}<br><small>${a[2]}</small></span><b>${u?'Unlocked':'Locked'}</b></div>`}).join('');
   if(t==='car')h=custUI()+h;if(t==='day')h=dayUI();$('pbody').innerHTML=h;pvDraw(CAR())}
 const $=id=>document.getElementById(id);let shown=false;
 try{best=+localStorage.getItem('tsBest')||0}catch(e){}
-function show(){shown=true;$('eh').textContent=busted?'BUSTED':'GAME OVER';$('st').innerHTML='';const f=Math.floor(score*D.mult),old=PR.rec.score[PR.diff],nr=[];PR.games++;if(f>old)PR.rec.score[PR.diff]=f;
+function show(raceXp){shown=true;$('eh').textContent=busted?'BUSTED':'GAME OVER';$('st').innerHTML='';const f=Math.floor(score*D.mult),old=PR.rec.score[PR.diff],nr=[];PR.games++;if(f>old)PR.rec.score[PR.diff]=f;
   if(R.dist>PR.rec.dist){PR.rec.dist=R.dist;nr.push('longest run')}if(cash>PR.rec.cash){PR.rec.cash=cash;nr.push('most coins')}if(R.drift>PR.rec.drift){PR.rec.drift=R.drift;nr.push('longest drift')}if(R.kmh>PR.rec.kmh){PR.rec.kmh=R.kmh;nr.push('top speed')}
-  chk();save();$('fs').textContent=f;$('hs').textContent=PR.rec.score[PR.diff]|0;$('fc').textContent=cash;$('nb').textContent=f>old?'New high score!':'';$('nr').textContent=nr.length?'New records: '+nr.join(', '):'';$('end').classList.add('on');newMissions()}
+  const lvBefore=lvInfo(PR.xp||0).lv,earned=addXp(Math.max(25,Math.round(f/20))+(raceXp||0),true),lvAfter=lvInfo(PR.xp||0).lv;
+  chk();save();menuUI();$('fs').textContent=f;$('hs').textContent=PR.rec.score[PR.diff]|0;$('fc').textContent=cash;$('nb').textContent=f>old?'New high score!':'';$('nr').textContent=nr.length?'New records: '+nr.join(', '):'';const xg=$('xpGain');if(xg)xg.textContent='+'+earned+' XP'+(lvAfter>lvBefore?' · Level up! Now Lv '+lvAfter:' · Lv '+lvAfter);$('end').classList.add('on');newMissions()}
 function hideEnd(){shown=false;$('end').classList.remove('on')}
 function restart(){t0=performance.now()-8000;hideEnd();beginRace()}
 $('again').onclick=restart;
-function menuUI(){$('mbest').textContent=PR.rec.score[PR.diff]|0;$('mbank').textContent=PR.bank;$('menu').classList.toggle('off',started)}
+function menuUI(){$('mbest').textContent=PR.rec.score[PR.diff]|0;$('mbank').textContent=PR.bank;const lv=lvInfo(PR.xp||0),nm=activeUser?activeUser.displayName:'Guest';if($('mUser')){$('mUser').textContent=nm;$('mAv').textContent=(nm.trim()[0]||'G').toUpperCase();$('mLv').textContent='Lv '+lv.lv+' · '+lv.cur+' / '+lv.need+' XP';$('mXpBar').style.width=lv.pct+'%';$('acctBtn').textContent=activeUser?'Account':'Sign In'}$('menu').classList.toggle('off',started)}
 function startGame(){started=true;t0=performance.now()-8000;hideEnd();menuUI();snd();beginRace()}
 function toMenu(){started=false;phase=0;rvs.length=0;cars.length=0;cars.push(...cars0);$('cd').textContent='';reset();hideEnd();menuUI()}
 function sndUI(){$('msnd').textContent='Sound: '+(muted?'OFF':'ON');$('ssnd').textContent=muted?'🔇':'🔊'}
-function toggleSnd(){snd();muted=!muted;try{localStorage.setItem('tsMute',muted?1:0)}catch(e){}if(mg)mg.gain.value=muted?0:1;sndUI()}
+function toggleSnd(){snd();muted=!muted;if(activeUserId)save();else try{localStorage.setItem('tsMute',muted?1:0)}catch(e){}if(mg)mg.gain.value=muted?0:1;sndUI()}
 try{muted=localStorage.getItem('tsMute')==='1'}catch(e){}
 $('play').onclick=startGame;$('menubtn').onclick=toMenu;$('msnd').onclick=toggleSnd;$('ssnd').onclick=toggleSnd;menuUI();sndUI();
 function todUI(){document.querySelectorAll('.tod button').forEach(b=>b.classList.toggle('on',+b.dataset.m===todT));$('tod').textContent=todT===1?'\u2600\ufe0f':todT===0?'\ud83c\udf19':'\ud83c\udf07'}
-function setTod(v){todT=v;try{localStorage.setItem('tsTod',v)}catch(e){}todUI()}
+function setTod(v){todT=v;if(activeUserId)save();else try{localStorage.setItem('tsTod',v)}catch(e){}todUI()}
 try{const v=localStorage.getItem('tsTod');if(v!==null){todT=+v;dayT=todT}}catch(e){}
 document.querySelectorAll('.tod button').forEach(b=>b.onclick=()=>setTod(+b.dataset.m));$('tod').onclick=()=>setTod(todT===0?.5:todT===.5?1:0);todUI();
 function difUI(){document.querySelectorAll('.dif button').forEach(b=>b.classList.toggle('on',b.dataset.d===PR.diff))}
@@ -245,7 +168,7 @@ function aiUpd(r,dt){r.tl-=dt;
   if(r.boost>0&&tv>=r.top*.9){tv*=1.22;r.s=Math.min(tv,r.s+14*dt)}
   if(r.s<tv)r.s=Math.min(tv,r.s+CAR().max*.5*(1-.7*(r.s/(tv+2))**2)*dt);else r.s=Math.max(tv,r.s-25*dt);r.w+=r.s*dt}
 const trkB=$('trk'),trkUI=()=>trkB.textContent='Track: '+(TK>1?'Twister':'Avenue');
-trkB.onclick=()=>{TK=TK>1?1:1.8;for(let i=0;i<420;i++)TI[i+1]=TI[i]+hd(i+.5);try{localStorage.setItem('tsTrack',TK)}catch(e){}trkUI()};trkUI();
+trkB.onclick=()=>{TK=TK>1?1:1.8;for(let i=0;i<420;i++)TI[i+1]=TI[i]+hd(i+.5);if(activeUserId)save();else try{localStorage.setItem('tsTrack',TK)}catch(e){}trkUI()};trkUI();
 function temper(r,dt){if(phase!==3||r.fin)return;const g=r.w-(dist+7);r.tq=(r.tq??3+Math.random()*4)-dt;
   const mine=Math.max(-5.6,Math.min(5.6,px));
   if(r.n==='VIPER'&&g>4&&g<22&&r.tq<1.2)r.tx=mine;
@@ -256,12 +179,12 @@ function rivalHits(dt){if(phase!==3)return;for(let i=0;i<rvs.length;i++){const a
   for(let j=i+1;j<rvs.length;j++){const b=rvs[j],dx=b.x-a.x,dw=b.w-a.w;if(a.fin||b.fin||Math.abs(dx)>1.7||Math.abs(dw)>4.5)continue;
     const d=dx<0?-1:1;a.x=Math.max(-5.6,Math.min(5.6,a.x-d*4*dt));b.x=Math.max(-5.6,Math.min(5.6,b.x+d*4*dt));
     if(a.hc<=0&&!(b.hc>0)){const rear=dw>0?a:b,front=dw>0?b:a;rear.s*=.6;front.s*=.85;a.hc=b.hc=1.5;a.tx=Math.max(-5.6,a.x-d*2);b.tx=Math.min(5.6,b.x+d*2);if(Math.abs(a.w-dist-7)<60)thud()}}}}
-let GR=[],GB=null;const gKey=()=>'tsGhost'+(TK>1?'T':'A');
+let GR=[],GB=null;const gKey=()=>TK>1?'T':'A';
 function ghost(){if(phase!==3)return;const t=rt-t3;
-  if(!GR.length){try{GB=JSON.parse(localStorage.getItem(gKey()))}catch(e){GB=null}}
+  if(!GR.length)GB=readGhost(gKey());
   while(GR.length<=t*4)GR.push([Math.round(dist),+px.toFixed(1)]);
 }
-function saveBest(t){if(!GB||t<GB.t){try{localStorage.setItem(gKey(),JSON.stringify({t,p:GR}))}catch(e){}toast('New best run saved')}}
+function saveBest(t){if(!GB||t<GB.t){writeGhost(gKey(),{t,p:GR});toast('New best run saved')}}
 let tut=1;try{tut=!localStorage.getItem('tsTut')}catch(e){}
 function extras(txt){const t=rt-t3;
   for(const r of rvs)if(r.boost>0&&r.z>3&&r.z<120)for(const o of[-.5,.5]){const a=P(r.x+o,.55,r.z),k=F/(r.z),l=k*(.5+Math.random()*.35);ctx.fillStyle='rgba(60,200,255,.8)';ctx.beginPath();ctx.moveTo(a[0]-k*.16,a[1]);ctx.lineTo(a[0]+k*.16,a[1]);ctx.lineTo(a[0],a[1]+l);ctx.fill()}
@@ -281,7 +204,7 @@ function racePh(dt){if(!started||!phase)return;rt+=dt;const cdE=$('cd');
   for(const r of rvs){r.z=phase===1?11:r.w-dist;r.front=phase===1;r.v=r.top;r.cv=r.s;if(!r.fin&&r.w>=RACE_LEN+7){r.fin=1;r.ft=rt-t3}}}
 function stand(){const me={n:'YOU',me:1,w:dist+7,ft:myT,fin:phase>=4?1:0};return [me,...rvs].sort((a,b)=>(b.fin?1:0)-(a.fin?1:0)||(a.fin?a.ft-b.ft:b.w-a.w))}
 function lbUI(){let s='';if(started&&phase>=3){s=stand().map((o,i)=>`<div class='${o.me?'me':''}'>${i+1}. ${o.n}${o.me?'':'  '+(o.fin?'finished':(o.w-dist-7>0?'+':'')+Math.round((o.w-dist-7)/5)*5+' m')}</div>`).join('')}if(s!==lbS){lbS=s;$('lb').innerHTML=s}}
-function showRace(){const L=stand(),pl=L.findIndex(o=>o.me)+1,rw=[60,35,20,10][pl-1]||10;PR.bank+=rw;if(pl===1)PR.wins=(PR.wins||0)+1;show();const hs=$('nb').textContent;$('st').innerHTML=L.map((o,i)=>`<div class='sr ${o.me?'me':''}'><span>${['1st','2nd','3rd','4th'][i]}  ${o.n}</span><span>${o.fin?o.ft.toFixed(1)+' s':Math.max(0,Math.round(RACE_LEN+7-o.w))+' m to go'}</span></div>`).join('');$('eh').textContent=['1ST PLACE!','2ND PLACE','3RD PLACE','4TH PLACE'][pl-1];$('nb').textContent=(hs?hs+'  ':'')+'Race time '+raceT.toFixed(1)+' s  |  Reward +'+rw+' coins'}
+function showRace(){const L=stand(),pl=L.findIndex(o=>o.me)+1,rw=[60,35,20,10][pl-1]||10,rxp=[120,75,45,25][pl-1]||25;PR.bank+=rw;if(pl===1)PR.wins=(PR.wins||0)+1;show(rxp);const hs=$('nb').textContent;$('st').innerHTML=L.map((o,i)=>`<div class='sr ${o.me?'me':''}'><span>${['1st','2nd','3rd','4th'][i]}  ${o.n}</span><span>${o.fin?o.ft.toFixed(1)+' s':Math.max(0,Math.round(RACE_LEN+7-o.w))+' m to go'}</span></div>`).join('');$('eh').textContent=['1ST PLACE!','2ND PLACE','3RD PLACE','4TH PLACE'][pl-1];$('nb').textContent=(hs?hs+'  ':'')+'Race time '+raceT.toFixed(1)+' s  |  Reward +'+rw+' coins'}
 function tag(x0,z,t,hl){const s=F/z,x=cx+(x0+bnd(z)-camX)*s,y=hy+camH*s-2.7*s;ctx.font=(.45*s|0)+'px "Bebas Neue",Impact,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(t).width+.5*s;ctx.fillStyle=hl?'#ffd21f':'rgba(10,10,16,.75)';ctx.fillRect(x-w/2,y-.3*s,w,.6*s);ctx.fillStyle=hl?'#1a1206':'#fff';ctx.fillText(t,x,y);ctx.textAlign='left'}
 function chk4(w){const z=w-dist;if(z<1.6||z>150)return;for(let i=0;i<16;i++)for(let j=0;j<2;j++)quad([P(-8.4+i*1.05,0,z+j*.9),P(-8.4+(i+1)*1.05,0,z+j*.9),P(-8.4+(i+1)*1.05,0,z+(j+1)*.9),P(-8.4+i*1.05,0,z+(j+1)*.9)],(i+j)%2?'#f2f2f2':'#111')}
 function arch(z,txt){const s=F/z,y=6.2,a=P(-9.2,y,z),b=P(9.2,y,z);ctx.strokeStyle='#d9d9e2';ctx.lineWidth=Math.max(2,.35*s);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);for(const sx of[-9.2,9.2]){const g0=P(sx,0,z),g1=P(sx,y,z);ctx.moveTo(g0[0],g0[1]);ctx.lineTo(g1[0],g1[1])}ctx.stroke();const m=P(0,y-.9,z);ctx.fillStyle='#111';ctx.fillRect(m[0]-4*s,m[1]-.6*s,8*s,1.2*s);ctx.fillStyle='#fff';ctx.font=(.9*s|0)+'px "Bebas Neue",Impact,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt||'FINISH',m[0],m[1]);ctx.textAlign='left'}
@@ -300,7 +223,7 @@ function sched(){if(!au||!mus)return;if(nx<au.currentTime-.2)nx=au.currentTime+.
     if(s===0)for(const k of CH[b])tone('sawtooth',r*2*k,t,SPS*16,.05,700);
     nx+=SPS;stp++}}
 function musUI(){$('mmus').textContent='Music: '+(musicOn?'ON':'OFF');$('smus').style.opacity=musicOn?1:.45}
-function toggleMus(){snd();musicOn=!musicOn;try{localStorage.setItem('tsMus',musicOn?1:0)}catch(e){}if(mus)mus.gain.value=musicOn?.45:0;musUI()}
+function toggleMus(){snd();musicOn=!musicOn;if(activeUserId)save();else try{localStorage.setItem('tsMus',musicOn?1:0)}catch(e){}if(mus)mus.gain.value=musicOn?.45:0;musUI()}
 let EN=[],elp,ng,lg=0,nw=false;
 function pop(f,d,g){const t=au.currentTime,n=au.createBufferSource(),l=au.createBiquadFilter(),e=au.createGain();n.buffer=nb;l.type='lowpass';l.frequency.value=f;e.gain.setValueAtTime(g,t);e.gain.exponentialRampToValueAtTime(.001,t+d);n.connect(l);l.connect(e);e.connect(mg);n.start(t,Math.random()*.5,d)}
 function engine(on,dt){if(!au||!EN.length)return;
@@ -409,8 +332,9 @@ function coinOld(c,t){const s=F/c.z,x=cx+(c.x+bnd(c.z)-camX)*s,y=hy+camH*s-.9*s,
   if(r>12){ctx.fillStyle='#7a5200';ctx.font=r*1.2+'px "Bebas Neue",Impact,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('$',x,y);ctx.textAlign='left'}}
 const KM={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',ArrowUp:'g',w:'g',ArrowDown:'b',s:'b',' ':'b'};
 let nos=1,nosOn=false;
-addEventListener('keydown',e=>{if(e.key==='Shift'||e.key==='n'||e.key==='N'){K.n=1;return}if(e.key==='Enter'&&!started){startGame();return}if(e.key==='Enter'&&shown){restart();return}const k=KM[e.key];if(k){K[k]=1;snd();e.preventDefault()}});
-addEventListener('keyup',e=>{if(e.key==='Shift'||e.key==='n'||e.key==='N')K.n=0;const k=KM[e.key];if(k)K[k]=0});
+const isTyping=e=>($('acctDlg')&&$('acctDlg').open)||/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||'');
+addEventListener('keydown',e=>{if(isTyping(e))return;if(e.key==='Shift'||e.key==='n'||e.key==='N'){K.n=1;return}if(e.key==='Enter'&&!started){startGame();return}if(e.key==='Enter'&&shown){restart();return}const k=KM[e.key];if(k){K[k]=1;snd();e.preventDefault()}});
+addEventListener('keyup',e=>{if(isTyping(e))return;if(e.key==='Shift'||e.key==='n'||e.key==='N')K.n=0;const k=KM[e.key];if(k)K[k]=0});
 document.querySelectorAll('.ct').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{K[k]=1;snd();b.setPointerCapture(e.pointerId);e.preventDefault()});['pointerup','pointercancel'].forEach(v=>b.addEventListener(v,()=>{K[k]=0}))});
 function person(p,t){
   const s=F/p.z,x=cx+(p.x+bnd(p.z)-camX)*s,gy=hy+camH*s,h=p.h*s;if(x<-60||x>W+60||gy-h>H||gy<0)return;
@@ -541,7 +465,7 @@ function dayUI(){const d=DY(),done=d.claim===today(),i=(done?d.n-1:d.n)%5;
   return `<p class='tip'>Bank: <b>${PR.bank}</b> coins</p><div class='cr'>${RW.map((r,k)=>`<div class='dc ${k===i?'now':''}'>Day ${k+1}<br><b>${r}</b>${k<i||(done&&k===i)?' \u2713':''}</div>`).join('')}</div><button class='up' data-day='claim' ${done?'disabled':''}>${done?'Claimed today':'Claim reward'}</button>`
   +`<p class='tip'>Today's challenges (+30 coins each)</p>`+todays().map(g=>`<div class='row'><span>${g[1]}</span><b>${d.got[g[0]]?'\u2713 Done':'Open'}</b></div>`).join('')
   +`<p class='tip'>Style shop</p>`+STY.map(([k,n,c])=>`<div class='row'><span>${n}</span><button class='up' data-sty='${k}'>${d.own[k]?(d.on[k]?'On':'Off'):c+' coins'}</button></div>`).join('')}
-function dayUpd(){if(phase<3)return;const d=DY();for(const g of todays())if(!d.got[g[0]]&&g[2]()){d.got[g[0]]=1;PR.bank+=30;save();toast('Daily challenge done: '+g[1]+'  +30 coins')}}
+function dayUpd(){if(phase<3)return;const d=DY();for(const g of todays())if(!d.got[g[0]]&&g[2]()){d.got[g[0]]=1;PR.bank+=30;addXp(60,true);save();toast('Daily challenge done: '+g[1]+'  +30 coins · +60 XP')}}
 {CARS.push({id:'phantom',n:'Phantom (Day 5 reward)',ty:4,col:'#15151d',cost:99999,max:70,dr:1.6,br:2});if(PR.daily&&PR.daily.gold)PA.col.push('#d4af37');
   const b=$('pbody');b&&b.addEventListener&&b.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('[data-day],[data-sty]');if(!h)return;const d=DY(),k=h.dataset.sty;
     if(!k)dayClaim();else if(d.own[k])d.on[k]=!d.on[k];else{const c=STY.find(x=>x[0]===k)[2];if(PR.bank<c){toast('Not enough coins');return}PR.bank-=c;d.own[k]=d.on[k]=1}save();openPn('day')})}
@@ -699,5 +623,230 @@ function frame(now){dist0=dist;
   drawFx(rdt);if(started&&phase>=3&&!over)drawHud();
   requestAnimationFrame(frame);
 }
+// ===== Local Accounts, Save Backup & Profile Switcher =====
+(function(){
+  const dlg=$('acctDlg');
+  if(!dlg)return;
+  const K_LIST='tsAccounts',K_ACTIVE='tsActiveUser';
+  const toHex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+  function mkSalt(){const b=new Uint8Array(16);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(b);else for(let i=0;i<16;i++)b[i]=Math.random()*256|0;return toHex(b)}
+  function sha256JS(str){
+    const bytes=new TextEncoder().encode(str),l=bytes.length,bitLen=l*8;
+    const len=Math.ceil((l+9)/64)*64,m=new Uint8Array(len);m.set(bytes);m[l]=0x80;
+    const dv=new DataView(m.buffer);dv.setUint32(len-8,Math.floor(bitLen/4294967296),false);dv.setUint32(len-4,bitLen>>>0,false);
+    const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+    const rotr=(v,n)=>(v>>>n)|(v<<(32-n)),w=new Uint32Array(64);
+    for(let i=0;i<len;i+=64){
+      for(let j=0;j<16;j++)w[j]=dv.getUint32(i+j*4,false);
+      for(let j=16;j<64;j++){const s0=rotr(w[j-15],7)^rotr(w[j-15],18)^(w[j-15]>>>3),s1=rotr(w[j-2],17)^rotr(w[j-2],19)^(w[j-2]>>>10);w[j]=(w[j-16]+s0+w[j-7]+s1)>>>0}
+      let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+      for(let j=0;j<64;j++){
+        const S1=rotr(e,6)^rotr(e,11)^rotr(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[j]+w[j])>>>0;
+        const S0=rotr(a,2)^rotr(a,13)^rotr(a,22),maj=(a&b)^(a&c)^(b&c),t2=(S0+maj)>>>0;
+        h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+      }
+      h0=(h0+a)>>>0;h1=(h1+b)>>>0;h2=(h2+c)>>>0;h3=(h3+d)>>>0;h4=(h4+e)>>>0;h5=(h5+f)>>>0;h6=(h6+g)>>>0;h7=(h7+h)>>>0;
+    }
+    return [h0,h1,h2,h3,h4,h5,h6,h7].map(x=>x.toString(16).padStart(8,'0')).join('');
+  }
+  async function hashPass(pass,salt,algo){
+    const raw=salt+':'+pass;
+    if(algo!=='js'&&window.crypto&&crypto.subtle){
+      try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));return 'wc:'+toHex(new Uint8Array(buf))}catch(e){}
+    }
+    return 'js:'+sha256JS(raw);
+  }
+  async function verifyPass(pass,salt,stored){
+    if(typeof stored!=='string')return false;
+    const algo=stored.startsWith('js:')?'js':'wc';
+    return (await hashPass(pass,salt,algo))===stored;
+  }
+  function setActiveId(id){activeUserId=id||'';try{localStorage.setItem(K_ACTIVE,activeUserId)}catch(e){}}
+  function readGuestSave(){
+    let gp=null,gtk=1,gtod=0,gm=false,gmu=true,ga=null,gt=null;
+    try{gp=JSON.parse(localStorage.getItem('tsProg'))}catch(e){}
+    try{gtk=+localStorage.getItem('tsTrack')||1}catch(e){}
+    try{const v=localStorage.getItem('tsTod');gtod=v!==null?+v:0}catch(e){}
+    try{gm=localStorage.getItem('tsMute')==='1'}catch(e){}
+    try{gmu=localStorage.getItem('tsMus')!=='0'}catch(e){}
+    try{ga=JSON.parse(localStorage.getItem('tsGhostA'))}catch(e){}
+    try{gt=JSON.parse(localStorage.getItem('tsGhostT'))}catch(e){}
+    return{prog:normPR(gp),track:gtk>1?1.8:1,tod:[0,.5,1].includes(gtod)?gtod:0,muted:gm,musicOn:gmu,ghosts:{A:ga,T:gt}};
+  }
+  function syncGoldPaint(){
+    const has=PA.col.indexOf('#d4af37');
+    if(PR.daily&&PR.daily.gold){if(has<0)PA.col.push('#d4af37')}
+    else if(has>=0)PA.col.splice(has,1);
+  }
+  function applySave(snap){
+    const s=snap&&typeof snap==='object'?snap:{};
+    PR=normPR(s.prog||s);
+    TK=+s.track>1?1.8:1;
+    TI[0]=0;for(let i=0;i<420;i++)TI[i+1]=TI[i]+hd(i+.5);
+    todT=[0,.5,1].includes(+s.tod)?+s.tod:0;dayT=todT;
+    muted=!!s.muted;if(mg)mg.gain.value=muted?0:1;
+    musicOn=s.musicOn!==false;if(mus)mus.gain.value=musicOn?.45:0;
+    ghostMem={A:s.ghosts&&s.ghosts.A||null,T:s.ghosts&&s.ghosts.T||null};
+    GB=readGhost(gKey());
+    D=DIFF[PR.diff]||DIFF.normal;
+    syncGoldPaint();
+    applyCar();difUI();todUI();trkUI();sndUI();musUI();newMissions();menuUI();
+    if($('pn').classList.contains('on')){const onTab=document.querySelector('.tabs button.on');openPn(onTab?onTab.dataset.t:'car')}
+  }
+  function clearMsgs(){$('siErr').textContent='';$('suErr').textContent='';$('acctMsg').textContent=''}
+  function setAuthTab(tab){
+    const isSI=tab==='si';
+    $('tabSI').classList.toggle('on',isSI);$('tabSI').setAttribute('aria-pressed',isSI);
+    $('tabSU').classList.toggle('on',!isSI);$('tabSU').setAttribute('aria-pressed',!isSI);
+    $('signInForm').hidden=!isSI;$('signUpForm').hidden=isSI;
+    clearMsgs();
+    (isSI?$('siUser'):$('suUser')).focus();
+  }
+  function hasGuestProgress(){
+    const g=readGuestSave().prog;
+    return g.games>0||g.bank>0||g.coins>0||g.xp>0||g.cars.length>1||Object.keys(g.ach||{}).length>0;
+  }
+  function renderProfileList(){
+    const all=loadAccounts(),list=Object.values(all).sort((a,b)=>(b.lastLogin||0)-(a.lastLogin||0));
+    $('acctListWrap').hidden=!list.length;
+    $('acctList').innerHTML=list.map(u=>{
+      const lv=lvInfo(u.save&&u.save.prog&&u.save.prog.xp||0).lv;
+      const best=Math.max(0,...Object.values((u.save&&u.save.prog&&u.save.prog.rec&&u.save.prog.rec.score)||{easy:0}).map(x=>x|0));
+      return `<button type="button" class="acct-prof" data-pick="${esc(u.displayName)}"><span>${esc(u.displayName)}</span><small>Lv ${lv} · Best ${best}</small></button>`;
+    }).join('');
+  }
+  function renderDialog(){
+    clearMsgs();$('delConfirm').hidden=true;
+    const signed=!!activeUser;
+    $('acctGuest').hidden=signed;$('acctSigned').hidden=!signed;
+    if(signed){
+      const lv=lvInfo(PR.xp||0),best=Math.max(0,PR.rec.score.easy|0,PR.rec.score.normal|0,PR.rec.score.hard|0);
+      const achDone=AC.filter(a=>PR.ach[a[0]]).length;
+      $('pAv').textContent=(activeUser.displayName.trim()[0]||'D').toUpperCase();
+      $('pName').textContent=activeUser.displayName;
+      $('pLv').textContent='Lv '+lv.lv+' · '+lv.cur+' / '+lv.need+' XP ('+(PR.xp||0)+' total)';
+      $('pXpBar').style.width=lv.pct+'%';
+      $('pStats').innerHTML=[
+        ['Bank',PR.bank+' coins'],
+        ['Best Score',best],
+        ['Achievements',achDone+'/'+AC.length],
+        ['Cars Owned',PR.cars.length+'/'+CARS.length],
+        ['Race Wins',PR.wins||0],
+        ['Runs Played',PR.games||0]
+      ].map(([k,v])=>`<div><em>${k}</em><b>${v}</b></div>`).join('');
+    }else{
+      $('suMigWrap').hidden=!hasGuestProgress();
+      renderProfileList();
+    }
+  }
+  function openAcct(){renderDialog();if(!dlg.open)dlg.showModal();if(!activeUser)$('siUser').focus()}
+  $('acctBtn').onclick=openAcct;
+  $('tabSI').onclick=()=>setAuthTab('si');
+  $('tabSU').onclick=()=>setAuthTab('su');
+  dlg.querySelectorAll('.pw-tog').forEach(btn=>{
+    btn.onclick=()=>{
+      const inp=$(btn.dataset.pw),show=inp.type==='password';
+      inp.type=show?'text':'password';
+      btn.textContent=show?'Hide':'Show';
+      btn.setAttribute('aria-pressed',show);
+      btn.setAttribute('aria-label',show?'Hide password':'Show password');
+    };
+  });
+  $('acctList').onclick=e=>{
+    const b=e.target.closest('[data-pick]');if(!b)return;
+    setAuthTab('si');$('siUser').value=b.dataset.pick;$('siPass').value='';$('siPass').focus();
+  };
+  $('signInForm').onsubmit=async e=>{
+    e.preventDefault();clearMsgs();
+    const name=$('siUser').value.trim(),pass=$('siPass').value;
+    if(!name||!pass){$('siErr').textContent='Enter your username and password.';return}
+    const key=name.toLowerCase(),all=loadAccounts();
+    const found=Object.values(all).find(u=>u.username===key);
+    if(!found||!(await verifyPass(pass,found.salt,found.hash))){$('siErr').textContent='Wrong username or password.';return}
+    save();
+    found.lastLogin=Date.now();saveAccounts(all);
+    activeUser=found;setActiveId(found.id);
+    applySave(found.save);
+    $('siPass').value='';
+    renderDialog();toast('Welcome back, '+found.displayName+'!');
+  };
+  $('signUpForm').onsubmit=async e=>{
+    e.preventDefault();clearMsgs();
+    const name=$('suUser').value.trim(),pass=$('suPass').value;
+    if(name.length<2){$('suErr').textContent='Username must be at least 2 characters.';return}
+    if(pass.length<4){$('suErr').textContent='Password / PIN must be at least 4 characters.';return}
+    const key=name.toLowerCase(),all=loadAccounts();
+    if(Object.values(all).some(u=>u.username===key)){$('suErr').textContent='That username already exists. Sign in instead.';return}
+    const salt=mkSalt(),hash=await hashPass(pass,salt);
+    const id='u_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);
+    const seed=($('suMig').checked&&hasGuestProgress())?readGuestSave():{prog:normPR(null),track:1,tod:todT,muted,musicOn,ghosts:{A:null,T:null}};
+    const rec={id,username:key,displayName:name,salt,hash,createdAt:Date.now(),lastLogin:Date.now(),save:seed};
+    all[id]=rec;
+    if(!saveAccounts(all)){$('suErr').textContent='Could not save profile (browser storage full).';return}
+    activeUser=rec;setActiveId(id);
+    applySave(seed);
+    $('suUser').value='';$('suPass').value='';
+    renderDialog();toast('Account created! Welcome, '+rec.displayName);
+  };
+  $('signOutBtn').onclick=()=>{
+    save();
+    activeUser=null;setActiveId('');
+    applySave(readGuestSave());
+    renderDialog();setAuthTab('si');toast('Signed out — playing as Guest');
+  };
+  $('delStartBtn').onclick=()=>{$('delConfirm').hidden=false;$('delNoBtn').focus()};
+  $('delNoBtn').onclick=()=>{$('delConfirm').hidden=true};
+  $('delYesBtn').onclick=()=>{
+    if(!activeUserId)return;
+    const all=loadAccounts(),name=activeUser?activeUser.displayName:'profile';
+    delete all[activeUserId];saveAccounts(all);
+    activeUser=null;setActiveId('');
+    applySave(readGuestSave());
+    renderDialog();setAuthTab('si');toast('Deleted profile: '+name);
+  };
+  function exportSave(){
+    const payload={game:'Times Square Drift',version:1,exportedAt:new Date().toISOString(),profile:activeUser?activeUser.displayName:'Guest',save:snapshotSave()};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+    const a=document.createElement('a'),slug=(payload.profile.replace(/[^\p{L}\p{N}_-]+/gu,'-')||'driver').toLowerCase();
+    a.href=URL.createObjectURL(blob);a.download='times-square-drift-'+slug+'.json';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+    $('acctMsg').textContent='Save exported as JSON.';
+  }
+  $('expGuest').onclick=exportSave;$('expUser').onclick=exportSave;
+  $('impGuest').onclick=()=>$('impFile').click();$('impUser').onclick=()=>$('impFile').click();
+  $('impFile').onchange=async e=>{
+    const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+    try{
+      const raw=JSON.parse(await f.text());
+      const snap=raw&&raw.save&&typeof raw.save==='object'?raw.save:raw;
+      if(!snap||typeof snap!=='object'||(!snap.prog&&!snap.rec))throw new Error('Invalid save file');
+      if(activeUserId){
+        applySave(snap);save();
+      }else{
+        PR=normPR(snap.prog||snap);
+        TK=+snap.track>1?1.8:1;todT=[0,.5,1].includes(+snap.tod)?+snap.tod:0;dayT=todT;
+        muted=!!snap.muted;musicOn=snap.musicOn!==false;
+        if(snap.ghosts){if(snap.ghosts.A)writeGhost('A',snap.ghosts.A);if(snap.ghosts.T)writeGhost('T',snap.ghosts.T)}
+        try{localStorage.setItem('tsProg',JSON.stringify(PR));localStorage.setItem('tsTrack',TK);localStorage.setItem('tsTod',todT);localStorage.setItem('tsMute',muted?1:0);localStorage.setItem('tsMus',musicOn?1:0)}catch(err){}
+        applySave(readGuestSave());
+      }
+      renderDialog();$('acctMsg').textContent='Save imported successfully!';toast('Save imported!');
+    }catch(err){$('acctMsg').textContent='Could not import: choose a valid Times Square Drift JSON save.'}
+  };
+  // Fallback light dismiss for browsers without <dialog closedby="any">
+  if(!('closedBy' in HTMLDialogElement.prototype)){
+    const outside=ev=>{const r=dlg.getBoundingClientRect();return ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom};
+    let downOut=false;
+    dlg.addEventListener('pointerdown',ev=>{downOut=outside(ev)});
+    dlg.addEventListener('pointerup',ev=>{if(downOut&&outside(ev))dlg.close()});
+  }
+  dlg.addEventListener('close',()=>{dlg.returnValue='';menuUI()});
+  // Boot: restore last signed-in local account if present
+  try{
+    const id=localStorage.getItem(K_ACTIVE)||'',all=loadAccounts();
+    if(id&&all[id]){activeUserId=id;activeUser=all[id];applySave(activeUser.save)}
+    else{setActiveId('');menuUI()}
+  }catch(e){menuUI()}
+})();
 requestAnimationFrame(frame);
-</script></body></html>

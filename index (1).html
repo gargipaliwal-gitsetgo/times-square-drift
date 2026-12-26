@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Times Square Drift</title>
+<meta name="claude:search" content="An animated night scene that descends from a bird's-eye view of a city avenue down to street level in a Times Square style district. Neon billboards scroll text, taxis and cars drive in lanes, and crowds walk the sidewalks between lit towers. It is a playable driving game: steer a car down the avenue with arrow keys or touch buttons, dodge traffic and collect cash. Soft reflections on the road, glow and film grain. Hold brake while steering to drift, with tyre smoke and skid marks. It opens on a title screen with controls, best score and a sound toggle, and the city has steam vents, flickering windows, a blinking aircraft, a growing crowd, ambient street sound, an original phonk-style music loop, working traffic lights, varied vehicles and animated billboards, with a day, dusk and night option, plus unlockable cars, three difficulty levels, missions, personal records and achievements. The race itself runs on a closed street circuit with kerbs, barriers and start and finish gantries, with no other traffic. Move the pointer to look around; replay the descent with the button.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="c"></canvas>
+<div id="hud"><span id="t1">Times Square</span><small id="t2"></small></div>
+<button id="rp">Restart</button><button id="smus" style="right:228px">♫</button><button id="tod" style="right:176px"></button><button id="ssnd" style="right:124px">🔊</button>
+<div id="end"><div class="card"><h2 id='eh'>GAME OVER</h2><div id='st'></div><p>Final score <b id="fs">0</b></p><p>High score <b id="hs">0</b></p><p id="nb"></p><p id="nr"></p><p id="xpGain"></p><p>Cash collected <b id="fc">0</b></p><button id="again">Restart</button><button id="menubtn">Main menu</button></div></div>
+<div id='ms'></div><div id='cd'></div><div id='lb'></div><div id='toast'></div><div id='pn'><div class='door'></div><div class='lamp' style='left:16%'></div><div class='lamp' style='left:70%'></div><div class='deco l'>🔧<br>🛢️</div><div class='deco r'>🛞🛞<br>⛽</div><div class='pc'><div class='gsign'>GARAGE</div><canvas id='pv' width='300' height='130'></canvas><div class='tabs'><button data-t='day'>Daily</button><button data-t='car'>Garage</button><button data-t='mis'>Missions</button><button data-t='rec'>Records</button><button data-t='ach'>Achievements</button></div><div id='pbody'></div><button id='pclose'>Close</button></div></div>
+<div id="menu"><div class="mc"><div class="kick">NIGHT DRIVE</div><h1>TIMES SQUARE<br><span>DRIFT</span></h1>
+<div class="acct-bar"><div class="acct-who"><span class="acct-av" id="mAv" aria-hidden="true">G</span><span class="acct-meta"><strong id="mUser">Guest</strong><small id="mLv">Lv 1 · 0 / 100 XP</small></span></div><button type="button" id="acctBtn">Sign In</button></div>
+<div class="best">Best score<b id="mbest">0</b> &nbsp; Bank<b id="mbank">0</b><div class="xpbar" aria-hidden="true"><span id="mXpBar"></span></div></div>
+<button id="play">PLAY</button>
+<div class="cg"><div><b>Gas</b>Up arrow, W or GAS</div><div><b>Brake</b>Down arrow, S or Space</div><div><b>Steer</b>Left and Right arrows, A and D</div><div><b>Drift</b>Hold brake while steering above 50 km/h</div></div>
+<p class="tip">Collect the gold $ coins. Race three rivals over 3000 m to the finish. Crashes slow you down, so stay clean. On a phone, use the on-screen buttons.</p>
+<div class='tod'><button id='trk'></button></div><div class="tod"><button data-m="1">Day</button><button data-m="0.5">Dusk</button><button data-m="0">Night</button></div><div class='dif'><button data-d='easy'>Easy</button><button data-d='normal'>Normal</button><button data-d='hard'>Hard</button></div><button id='prog'>Garage and progress</button><button id="msnd">Sound: ON</button><button id='mmus'>Music: ON</button></div></div>
+<button class="ct" id="bl" data-k="l">◀</button><button class="ct" id="br" data-k="r">▶</button><button class="ct" id="bb" data-k="b">BRAKE</button><button class="ct" id="bg" data-k="g">GAS</button><button class="ct" id="bn" data-k="n">NOS</button>
+<dialog id="acctDlg" closedby="any" aria-labelledby="acctTitle">
+  <div class="dlg-head">
+    <h1 id="acctTitle">Driver Account</h1>
+    <form method="dialog"><button type="submit" class="dlg-x" aria-label="Close account dialog">✕</button></form>
+  </div>
+  <div id="acctGuest">
+    <div class="acct-tabs">
+      <button type="button" id="tabSI" class="on" aria-pressed="true">Sign In</button>
+      <button type="button" id="tabSU" aria-pressed="false">Create Account</button>
+    </div>
+    <form id="signInForm" class="acct-form">
+      <label for="siUser">Email address</label>
+      <input type="email" id="siUser" name="email" autocomplete="email" spellcheck="false" autocapitalize="none" enterkeyhint="next" autofocus required>
+      <label for="siPass">Password</label>
+      <div class="pw-wrap">
+        <input type="password" id="siPass" name="password" autocomplete="current-password" enterkeyhint="done" required>
+        <button type="button" class="pw-tog" data-pw="siPass" aria-label="Show password" aria-pressed="false">Show</button>
+      </div>
+      <p class="acct-err" id="siErr" role="alert"></p>
+      <button type="submit" class="acct-primary">Sign In</button>
+    </form>
+    <form id="signUpForm" class="acct-form" hidden>
+      <label for="suUser">Player username</label>
+      <input type="text" id="suUser" name="username" autocomplete="nickname" spellcheck="false" autocorrect="off" autocapitalize="none" enterkeyhint="next" minlength="2" maxlength="24" required>
+      <label for="suEmail">Email address</label>
+      <input type="email" id="suEmail" name="email" autocomplete="email" spellcheck="false" autocapitalize="none" required>
+      <label for="suPass">Password (at least 6 characters)</label>
+      <div class="pw-wrap">
+        <input type="password" id="suPass" name="new-password" autocomplete="new-password" enterkeyhint="done" minlength="6" required>
+        <button type="button" class="pw-tog" data-pw="suPass" aria-label="Show password" aria-pressed="false">Show</button>
+      </div>
+      <label class="acct-chk" id="suMigWrap"><input type="checkbox" id="suMig" checked><span>Keep my current guest progress</span></label>
+      <p class="acct-err" id="suErr" role="alert"></p>
+      <button type="submit" class="acct-primary">Create Account</button>
+    </form>
+    <div id="acctListWrap" hidden>
+      <p class="acct-sub">Older local-only profiles</p>
+      <div id="acctList" class="acct-list"></div>
+    </div>
+    <div class="acct-io">
+      <button type="button" class="acct-sec" id="expGuest">Export Guest Save</button>
+      <button type="button" class="acct-sec" id="impGuest">Import Save</button>
+    </div>
+  </div>
+  <div id="acctSigned" hidden>
+    <div class="acct-hero">
+      <span class="acct-av lg" id="pAv" aria-hidden="true">?</span>
+      <div class="acct-hero-info">
+        <strong id="pName">Driver</strong>
+        <small id="pLv">Lv 1 · 0 / 100 XP</small>
+        <div class="xpbar" aria-hidden="true"><span id="pXpBar"></span></div>
+      </div>
+    </div>
+    <div class="acct-stats" id="pStats"></div>
+    <div class="acct-io">
+      <button type="button" class="acct-sec" id="expUser">Export Save</button>
+      <button type="button" class="acct-sec" id="impUser">Import Save</button>
+    </div>
+    <div class="acct-actions">
+      <button type="button" class="acct-primary" id="signOutBtn">Sign Out</button>
+      <button type="button" class="acct-danger" id="delStartBtn">Delete Account</button>
+    </div>
+    <div class="acct-del-confirm" id="delConfirm" hidden>
+      <p>Permanently delete this Firebase account and its cloud progress?</p>
+      <div>
+        <button type="button" class="acct-danger" id="delYesBtn">Confirm Delete</button>
+        <button type="button" class="acct-sec" id="delNoBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <p class="acct-err" id="acctMsg" role="status"></p>
+  <input type="file" id="impFile" accept=".json,application/json" hidden>
+  <p class="acct-note">Signed-in progress syncs to Firebase. Guest progress stays in this browser until you create an account.</p>
+</dialog>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+  window.TSD_FIREBASE_CONFIG = {
+    apiKey: "AIzaSyBmc1I9GMhddgtvJfKfi4z-iLYJ9nTL6Gs",
+    authDomain: "times-square-drift.firebaseapp.com",
+    projectId: "times-square-drift",
+    storageBucket: "times-square-drift.firebasestorage.app",
+    messagingSenderId: "790823533516",
+    appId: "1:790823533516:web:3fa666359319b1999d7b69",
+    measurementId: "G-MXWD50QWPZ"
+  };
+</script>
+<script src="script.js"></script></body></html>
